@@ -29,16 +29,16 @@ var RECOIL=0.20;       // after each sweep the paint carries a little too far an
 var SURGE=15;         // how much faster it moves when no words are up. The launch film runs about
                        // 0.26 loops/s between words and 0.03-0.05 under them: a quick sweep, then a pause.
                        // 0 = one steady speed. The words below are spaced so each sweep has room to happen.
-var W1=[0.80,1.70];    // "From intent": [appears, starts to leave], seconds
-var W2=[2.70,3.60];    // "to operation."
-var LOGO_IN=4.60;      // stacked logo appears
-var LIFT=5.45;         // logo lifts off; the handover below is timed from here
+var W1=[0.60,1.35];    // "From intent": [appears, starts to leave], seconds
+var W2=[2.30,3.05];    // "to operation."
+var LOGO_IN=4.00;      // stacked logo appears
+var LIFT=4.85;         // logo lifts off; the handover below is timed from here
 var FLY=1.0;           // logo's travel time to the menu bar
 var RISE=12;            // pixels a phrase rises as it settles (the film uses 22 on a larger frame)
 var DEV=0.40,OUT=0.30; // a phrase's develop-in and fade-out
 // Handover, seconds after LIFT: [start, duration] (stones: [start, gap between stones, duration])
 var H={dry:[0.05,0.85],line:[0.55,0.70],outline:[0.70,0.09,0.45],sun:[0.85,0.95],
-       h1:[1.10,0.60],sub:[1.30,0.70],seats:[1.50,0.70],menu:[2.35,0.60],
+       h1:[0.85,0.60],sub:[1.05,0.70],seats:[1.25,0.70],menu:[2.35,0.60],
        fill:[1.95,0.08,0.85],cue:[2.40,0.70],
        rest:[2.40,0.70]};  // the page below the hero, hidden while the paint fills the screen
 var TAIL=3.2;          // seconds after LIFT when everything is finished and removed
@@ -115,11 +115,11 @@ function livePaint(host){ // seven translucent washes, redrawn every frame at on
   for(i=0;i<n.length;i++){var z=(n[i]-mean)/sd;z=Math.max(-1.6,Math.min(1.6,z));var Al=Math.min(0.97,alpha*(1+GR*z/1.6*1.15)),beta=Math.max(0,(Al-amin)/(1-amin));
    dd[i*4]=col[0];dd[i*4+1]=col[1];dd[i*4+2]=col[2];dd[i*4+3]=Math.round(beta*255)}
   c.getContext('2d').putImageData(id,0,0);return c}
- function size(lazy){var r=host.getBoundingClientRect();var iw=Math.min(540,Math.max(330,Math.round(r.width*0.37)));
+ function size(lazy){var r=host.getBoundingClientRect();var dpr=Math.min(2,window.devicePixelRatio||1),iw=Math.max(Math.min(540,Math.max(330,Math.round(r.width*0.37))),Math.min(900,Math.round(r.width*dpr/3.2)));
   cv.width=Math.round(iw*1.08);cv.height=Math.round(iw*r.height/r.width*1.08);
   cv.style.cssText='position:absolute;left:-4%;top:-4%;width:108%;height:108%';  // no CSS blur: the canvas is drawn small and scaled up, which softens it for free
   var sc=Math.max(iw/W,(iw*r.height/r.width)/H0);S=sc;ox=(cv.width-W*sc)/2;oy=(cv.height-H0*sc)*0.4;PADN=Math.ceil(170*S);
-  NQ=Math.min(1,560/(W*S+2*PADN));NW=Math.ceil(W*S)+2*PADN;NH=Math.ceil(H0*S)+2*PADN;
+  NQ=Math.min(1,(iw>600?860:560)/(W*S+2*PADN));NW=Math.ceil(W*S)+2*PADN;NH=Math.ceil(H0*S)+2*PADN;
   NOISE=[];if(!lazy)WASHES.forEach(function(w,i){mk(i)})}
  function mk(i){var w=WASHES[i];NOISE[i]=noise(Math.ceil(NW*NQ),Math.ceil(NH*NQ),w.c,w.alpha,(i+1)*9973)}
  function draw(f,deep,T,sw){if(deep==null)deep=1;T=T||0;sw=sw||0;ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.fillStyle='rgb(241,242,218)';ctx.fillRect(0,0,cv.width,cv.height);ctx.globalCompositeOperation='multiply';
@@ -157,16 +157,16 @@ function geom(){var hr=hero.getBoundingClientRect();wash.style.height=Math.max(h
 function logoPath(g){ // the name rises, then glides left; the mark swings from above it to its left side and never crosses the letters
  var N=36,kl=[],km=[];
  for(var i=0;i<=N;i++){var t=i/N,sw=t<0.12?Math.sin(t/0.12*Math.PI)*0.025:0,u=t<0.1?0:(t-0.1)/0.9,ex=ease3(u),ey=1-Math.pow(1-ease3(u),1.5);
-  var lw=g.L0.w+(g.L1.w-g.L0.w)*ex,lx=g.L0.x+(g.L1.x-g.L0.x)*ex-g.L0.w*sw/2,ly=g.L0.y+(g.L1.y-g.L0.y)*ey,s=lw/g.L1.w*(1+sw);
+  var lw=g.L0.w+(g.L1.w-g.L0.w)*ex,lx=g.L0.x+(g.L1.x-g.L0.x)*ex-g.L0.w*sw/2,ly=g.L0.y+(g.L1.y-g.L0.y)*ey,s=lw/g.L0.w*(1+sw);
   kl.push({transform:'translate('+lx.toFixed(2)+'px,'+ly.toFixed(2)+'px) scale('+s.toFixed(4)+')',offset:t});
   var a=1-Math.pow(1-u,2.4),b=Math.pow(u,2.0),mw=(0.38+(VBH/LW-0.38)*ex)*lw,relx=(0.5+(-(LX-VBH/2)/LW-0.5)*a)*lw;
   var rely0=-(0.06*g.L0.w+g.M0.w/2)/g.L0.w,rely1=(VBH/2-LY)/LW,rely=(rely0+(rely1-rely0)*b)*lw;
-  km.push({transform:'translate('+(lx+relx-mw/2).toFixed(2)+'px,'+(ly+rely-mw/2).toFixed(2)+'px) scale('+(mw/g.M1.w*(1+sw)).toFixed(4)+')',offset:t})}
+  km.push({transform:'translate('+(lx+relx-mw/2).toFixed(2)+'px,'+(ly+rely-mw/2).toFixed(2)+'px) scale('+(mw/g.M0.w*(1+sw)).toFixed(4)+')',offset:t})}
  return{kl:kl,km:km}}
 
 // ---------------- the sequence ----------------
 var lobes=[],grain=null,grain2=null,backer=null,glow=null,typeBox=null,pieces=[];
-function grainTile(){var c=d.createElement('canvas');c.width=c.height=256;var x=c.getContext('2d'),im=x.createImageData(256,256),s=7;
+function grainTile(){var c=d.createElement('canvas'),gs=(window.devicePixelRatio||1)>1.4?512:256;c.width=c.height=gs;var x=c.getContext('2d'),im=x.createImageData(gs,gs),s=7;
  function r(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
  for(var i=0;i<im.data.length;i+=4){var g=(r()+r()+r())/3,dv=Math.max(-1,Math.min(1,(g-0.5)*3.0)),lt=dv>0;im.data[i]=lt?255:64;im.data[i+1]=lt?244:42;im.data[i+2]=lt?222:28;im.data[i+3]=Math.abs(dv)*(lt?70:120)}
  x.putImageData(im,0,0);return c.toDataURL()}
@@ -204,9 +204,10 @@ function build(){var g=geom();
  typeBox=node('div','intro-type',hero);typeBox.setAttribute('aria-hidden','true');typeBox.style.setProperty('--ty',g.cy+'px');
  typeBox.innerHTML='<span>From intent</span><span>to operation.</span>';
  var P=[].slice.call(navS.querySelectorAll('path')).map(function(e){return e.getAttribute('d')}),markD=P.pop();
- function piece(vb,inner,w,h){var e=node('div','intro-fly');e.setAttribute('aria-hidden','true');e.style.width=w+'px';e.style.height=h+'px';e.innerHTML='<svg viewBox="'+vb+'" xmlns="http://www.w3.org/2000/svg">'+inner+'</svg>';return e}
- pieces=[piece('0 0 '+VBH+' '+VBH,'<path d="'+markD+'"/>',g.M1.w,g.M1.w),
-         piece(LX+' '+LY+' '+LW+' '+LH,P.map(function(x){return '<path d="'+x+'"/>'}).join(''),g.L1.w,g.L1.w*LH/LW)];
+ function piece(vb,inner,w,h,k){var e=node('div','intro-fly');e.setAttribute('aria-hidden','true');e.style.width=w+'px';e.style.height=h+'px';e.innerHTML='<svg viewBox="'+vb+'" xmlns="http://www.w3.org/2000/svg">'+inner+'</svg>';
+  e.firstChild.style.filter='drop-shadow(0 0 '+(9*k).toFixed(1)+'px rgba(170,104,58,.5))';return e} // k keeps the halo the same size on screen as before
+ pieces=[piece('0 0 '+VBH+' '+VBH,'<path d="'+markD+'"/>',g.M0.w,g.M0.w,g.M0.w/g.M1.w),
+         piece(LX+' '+LY+' '+LW+' '+LH,P.map(function(x){return '<path d="'+x+'"/>'}).join(''),g.L0.w,g.L0.w*LH/LW,g.L0.w/g.L1.w)];
  try{stoneDraw=stoneLayer()}catch(e){stoneDraw=null}
  return g}
 function run(g){t0=performance.now();if(stoneDraw)paint.onFrame=guard(function(){stoneDraw((performance.now()-t0)/1000-LIFT)});try{clearTimeout(I.wd)}catch(e){}I.wd=setTimeout(function(){if(root.classList.contains('intro-on'))I.bail()},(LIFT+TAIL+1.5)*1000);nav.inert=true;paint.start();

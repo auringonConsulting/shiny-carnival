@@ -1664,6 +1664,22 @@ font-size:19px;line-height:1.3;color:var(--ink);margin:6px 0 14px;
 .hero .copy{bottom:calc(12px + 34px);}
 }
 
+/* ——— Homepage: who I work with. Four audiences, each linking to its own page,
+   with that page's illustration. ——— */
+.audiences{margin:0 -40px;padding:76px 40px 80px;border-bottom:1px solid var(--rule);}
+.audiences .fork-head{margin-bottom:34px;}
+.aud-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;}
+.aud-card{display:flex;flex-direction:column;align-items:flex-start;text-decoration:none;color:inherit;}
+.aud-illo{display:block;width:100%;margin-bottom:18px;}
+.aud-illo svg{width:100%;height:auto;display:block;overflow:visible;}
+.aud-name{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:27px;line-height:1.1;letter-spacing:-.01em;color:var(--ink);}
+.aud-line{font-size:15px;line-height:1.55;color:var(--ink-soft);margin-top:10px;}
+.aud-more{margin-top:auto;padding-top:16px;}
+.aud-more .case-link{margin:0;}
+@media (max-width:1100px){.aud-grid{grid-template-columns:1fr 1fr;gap:44px 40px;}}
+@media (max-width:800px){.audiences{margin:0 -24px;padding:54px 24px 58px;}}
+@media (max-width:560px){.aud-grid{grid-template-columns:1fr;gap:38px;}.aud-illo{max-width:320px;}}
+
 /* ——— Homepage intro (assets/hero.js) ———
    html.intro-on while the intro plays; html.intro-seen once it has finished, on later
    visits in the same session, and after any failure. No class (switched off, no

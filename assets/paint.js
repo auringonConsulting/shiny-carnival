@@ -20,11 +20,11 @@ function livePaint(host){ // seven translucent washes, redrawn every frame at on
   for(i=0;i<n.length;i++){var z=(n[i]-mean)/sd;z=Math.max(-1.6,Math.min(1.6,z));var Al=Math.min(0.97,alpha*(1+GR*z/1.6*1.15)),beta=Math.max(0,(Al-amin)/(1-amin));
    dd[i*4]=col[0];dd[i*4+1]=col[1];dd[i*4+2]=col[2];dd[i*4+3]=Math.round(beta*255)}
   c.getContext('2d').putImageData(id,0,0);return c}
- function size(lazy){var r=host.getBoundingClientRect();var iw=Math.min(540,Math.max(330,Math.round(r.width*0.37)));
+ function size(lazy){var r=host.getBoundingClientRect();var dpr=Math.min(2,window.devicePixelRatio||1),iw=Math.max(Math.min(540,Math.max(330,Math.round(r.width*0.37))),Math.min(900,Math.round(r.width*dpr/3.2)));
   cv.width=Math.round(iw*1.08);cv.height=Math.round(iw*r.height/r.width*1.08);
   cv.style.cssText='position:absolute;left:-4%;top:-4%;width:108%;height:108%';  // no CSS blur: the canvas is drawn small and scaled up, which softens it for free
   ROT=r.height>r.width*1.1;var vw=ROT?cv.height:cv.width,vh=ROT?cv.width:cv.height,sc=Math.max(vw/1.08/W,vh/1.08/H0);S=sc;ox=(vw-W*sc)/2;oy=(vh-H0*sc)*(ROT?0.5:0.4);PADN=Math.ceil(170*S);
-  NQ=Math.min(1,560/(W*S+2*PADN));NW=Math.ceil(W*S)+2*PADN;NH=Math.ceil(H0*S)+2*PADN;
+  NQ=Math.min(1,(iw>600?860:560)/(W*S+2*PADN));NW=Math.ceil(W*S)+2*PADN;NH=Math.ceil(H0*S)+2*PADN;
   NOISE=[];if(!lazy)WASHES.forEach(function(w,i){mk(i)})}
  function mk(i){var w=WASHES[i];NOISE[i]=noise(Math.ceil(NW*NQ),Math.ceil(NH*NQ),w.c,w.alpha,(i+1)*9973)}
  function draw(f,deep,T,sw){if(deep==null)deep=1;T=T||0;sw=sw||0;ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.fillStyle='rgb(241,242,218)';ctx.fillRect(0,0,cv.width,cv.height);ctx.globalCompositeOperation='multiply';if(ROT)ctx.setTransform(0,1,-1,0,cv.width,0);
