@@ -48,6 +48,107 @@ Built July 16, 2026 from the single-file index.html. Same design, same copy
 - When a new journal post ships: add its page under /journal/<slug>/, add it to
   the Journal index and the sitemap, and set its datePublished in the JSON-LD.
 
+## December 16, 2026 revision (5)
+
+Leftover lines brought in line with revision (4). Government: the
+structured-data description, the Fleet example heading ("commute payment
+cards and apps"), and the procurement Services line, which now includes
+vendor oversight and launch readiness. Consultancies: the structured-data
+description lists vendor oversight. Home: the accessible rides example uses
+the same text as the government page and the one-page statement, including
+the monthly trips figure (6,803 in June 2018, 139,083 in June 2019, from
+TLC's 2019 FHV accessibility report). Founders: the van-share
+example names Bandwagon and Transdev, as the case study does.
+
+Case study "Shipping a new service line": new text under "Result".
+
+Changed: /, /for/government/, /for/consultancies/, /for/founders/,
+/work/shipping-a-new-service-line/, /README.md.
+
+## December 16, 2026 revision (4)
+
+Text aligned with the one-page statement. The government and consultancies
+pages, and their two cards on the home page, now describe the work as
+sitting between approval and operation: defining how a program will run,
+overseeing the vendors that build it, and preparing staff to operate it.
+
+Government: new last sentence in the opening paragraph, a vendor sentence in
+"Stand it up", "What I know best" renamed "Domain expertise" with five
+fields, new text for the accessible rides and Fleet examples, new meta
+descriptions. Consultancies: new opening paragraph, "What I do on your team"
+now lists Discovery, Operating model, Vendor oversight, Launch readiness,
+and Project startup, new text for three "Selected experience" entries plus a
+new Bandwagon and Transdev entry, new Services, Roles, and Domain lines, new
+meta descriptions. Founders: the government-customer section ends with
+"prepare the agency for launch."
+
+Changed: /, /for/government/, /for/consultancies/, /for/founders/,
+/README.md.
+
+## December 16, 2026 revision (3)
+
+Consultancies: the sentences that explained subcontracting are gone (the end
+of the opening paragraph, the first sentence of "How this works", and the
+closing line about proposals). "A policy the client has to put into
+practice" is the first item in the call-about list. Home: the consultancies
+card no longer says "The account stays yours."
+
+Case studies: the three opener labels are now "Starting point", "What I
+built", and "Result" on all five, and the text under them names the
+organization, the specific thing, and a number or outcome where the case
+study has one.
+
+Changed: /, /for/consultancies/, all five /work/ case studies,
+/sitemap.xml, /README.md.
+
+## December 16, 2026 revision (2)
+
+Consultancies: capture wording removed. "delivery and capture teams" is now
+"delivery teams", the Ad Hoc entry is "Delivery: inside a govtech firm" with
+new text, "For your capture team" is now "For your proposal", and the meta
+descriptions are shorter. Home: the Read, Build, Turn intro says "founders"
+only. Government: new structured-data description. The Fleet lines on
+Government and Consultancies now say "used it to change how employees get
+to work". Site-wide: no em dashes
+in page titles or screen-reader labels. The home title uses a middle dot,
+and the logo label is "Auringon, home".
+
+Changed: /, /for/consultancies/, /for/government/, the logo label on every
+page, /README.md.
+
+## December 16, 2026 revision
+
+Three audiences instead of four: founders, government, and consultancies.
+Funders is now a section on the founders page. /for/funders/ stays live and
+in the sitemap, linked from the founders page and the Engagements page.
+Text and links, plus one layout fix: the "Who I work with" row in site.css is
+now three columns (one column on phones). No change to hero.js or paint.js.
+
+Home: meta descriptions, the hero line, and "Who I work with" list three
+audiences. The funders card is gone, and the government and consultancies
+cards are reworded around transportation programs.
+
+Engagements: one line under "How I work with founders and funders" links to
+/for/funders/.
+
+Founders: "The government customer" added to the call-about list. New
+sections "If your customer is a government agency" and "If you fund the
+team".
+
+Government: new opening paragraph, "A vendor you just picked" in the
+call-about list, no durations under the phases, vendor requirements in the
+Design phase, new sections "What I know best" and a Fleet example, new meta
+descriptions.
+
+Consultancies: new opening paragraph and call-about list, recovery removed
+from "How this works", the offers section is now "What I do on your team"
+with no durations, a Fleet entry in Selected experience, trimmed services
+and domain lines, "which project" in the first call, new meta descriptions
+and structured-data description.
+
+Changed: /, /engagements/, /for/founders/, /for/government/,
+/for/consultancies/, /assets/site.css, /sitemap.xml, /README.md.
+
 ## November 22, 2026 revision (8)
 
 Home intro animation tightened. Same sequence, shorter gaps: "to operation."
