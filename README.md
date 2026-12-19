@@ -97,6 +97,20 @@ Changed: every page with the menu (one script tag), /assets/site.css,
 work, Work, About, Book a call), with none marked as the current page.
 Nothing else on the page changed. Changed: /404.html.
 
+About, "Where I've worked" (December 19, 2026). The "Four seats, one job"
+section is replaced by "Where I've worked" (side label "Background"), with
+the owner's copy used as written. Three rows in the same pattern as the
+steps on How I work: the drawing, the title and the organization on the
+left, the text and links on the right, one column on phones. The
+government, vendor and startup drawings are kept; the standards drawing
+and card are gone, and that work now sits in the government row. The page
+descriptions (description, og:description, twitter:description) no longer
+end with "Four seats, one job." The old seat styles (.seat, .seats-grid,
+.seat-card) are removed from site.css; the new rows reuse .mode-block with
+a small .bg-row block. Older entries below still say "Four seats" because
+they record what the page said at the time. Changed: /about/index.html,
+/assets/site.css.
+
 Home: the three audience cards and "Three ways to work with me" are replaced
 by "What I do", a three-paragraph definition and two cards. The government
 card links to the government agencies and consulting firms pages. The startup
