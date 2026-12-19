@@ -1680,6 +1680,32 @@ font-size:19px;line-height:1.3;color:var(--ink);margin:6px 0 14px;
 @media (max-width:800px){.audiences{margin:0 -24px;padding:54px 24px 58px;}}
 @media (max-width:700px){.aud-grid{grid-template-columns:1fr;gap:38px;}.aud-illo{max-width:320px;}}
 
+/* ── December 18, 2026: menu button, and the home page "What I do" cards ── */
+nav.top .navlink.nav-call{border:1px solid var(--ink);border-radius:999px;padding:7px 15px;color:var(--ink);}
+nav.top .navlink.nav-call:hover{background:var(--ink);color:var(--paper);}
+.what-i-do{margin-bottom:44px;}
+.what-i-do p{margin-bottom:14px;}
+.doors-grid--two{grid-template-columns:1fr 1fr;gap:20px;}
+.path-exits{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:auto;padding-top:26px;}
+.path-exits .path-exit{text-decoration:none;color:var(--ink);margin-top:0;}
+.path-exit:hover .cta-arrow{transform:translateX(3px);}
+@media(max-width:800px){
+.doors-grid--two{grid-template-columns:1fr;gap:14px;}
+nav.top .navlink.nav-call{display:inline-block;margin-top:4px;}
+}
+/* The two home cards are not links, so they do not act like one: no pointer,
+   lift or heading colour on hover. The links inside keep their own hover. */
+.doors-grid--two .door-card{cursor:default;}
+.doors-grid--two .door-card:hover{transform:none;box-shadow:none;border-color:var(--rule-soft);}
+.doors-grid--two .door-card:hover .card-goal{color:var(--ink);}
+.doors-grid--two .door-card:hover .cta-text{border-color:rgba(58,58,58,0.4);}
+.doors-grid--two .door-card:hover .card-cta .cta-arrow{transform:none;}
+.doors-grid--two .door-card .path-exit:hover .cta-text{border-color:var(--terracotta);}
+.doors-grid--two .door-card .path-exit:hover .cta-arrow{transform:translateX(3px);}
+/* Under 360px wide the line under the hero has no room beside the paragraph
+   above it, so it is hidden there. The same links are in the cards below. */
+@media (max-width:359px){.hero .cue--links{display:none;}}
+
 /* ——— Homepage intro (assets/hero.js) ———
    html.intro-on while the intro plays; html.intro-seen once it has finished, on later
    visits in the same session, and after any failure. No class (switched off, no

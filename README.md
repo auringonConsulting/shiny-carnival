@@ -7,7 +7,7 @@ Built July 16, 2026 from the single-file index.html. Same design, same copy
 
     /                                          Home (doors, example of the work)
     /about/                                    About
-    /engagements/                              Engagements  (#shapes anchor)
+    /engagements/                              How I work  (#programs, #shapes anchors)
     /offerings/                                Redirect stub → /engagements/
     /journal/                                  The Urbanist Operator
     /journal/four-ways-urban-work-fails/       Post, July 2026
@@ -47,6 +47,59 @@ Built July 16, 2026 from the single-file index.html. Same design, same copy
 - Add the property to Google Search Console and submit /sitemap.xml.
 - When a new journal post ships: add its page under /journal/<slug>/, add it to
   the Journal index and the sitemap, and set its datePublished in the JSON-LD.
+
+## December 18, 2026 revision
+
+One definition and two kinds of work. The site now says what I do once, on
+the home page, and routes each visitor from there: government programs (for
+agencies and the consulting firms that work for them) and startups and
+nonprofits. The menu's "Engagements" is "How I work" (same address,
+/engagements/), and every page has a "Book a call" button in the menu.
+
+Home: the three audience cards and "Three ways to work with me" are replaced
+by "What I do", a three-paragraph definition and two cards. The government
+card links to the government agencies and consulting firms pages. The startup
+card links to the startups and nonprofits page and to Read, Build, Turn on
+How I work. The cards are not links themselves, so they have no pointer or
+hover lift. One link under them goes to How I work. The line under the hero
+reads "For government, consulting firms, and startups", and is hidden on
+phones narrower than 360px, where it ran into the paragraph above it. New meta
+descriptions.
+
+How I work (/engagements/): a rewritten opening with two jump links, a new
+"How I work on government programs" section (#programs) with four steps and
+four new drawings (Discovery, Operating model, Vendor oversight, Launch
+readiness), and Read, Build, Turn retitled "How I work with startups and
+nonprofits". Each government step says what it produces, and the four end
+with the accessible rides story. Under Build, the story link is now the
+support story. Anchors #shapes, #read, #build and #turn are kept. Each half
+ends with links to its audience pages. The offer list in the structured data
+covers both halves.
+
+Audience pages: titles are now "For government agencies", "For consulting
+firms" and "For startups and nonprofits"; "For funders" keeps its name, and
+the addresses are unchanged. Government and consulting firms show the same four
+steps, with the drawings, in the layout the startup page uses for Read,
+Build, Turn. Government: the build work sits under Operating model, Launch
+readiness covers preparing and training staff, and the "You get" sentences
+are no longer italic. Consulting firms: "How this works" and "What I do on your team"
+are one section, and the background paragraph opens "Selected experience".
+Startups and nonprofits: the call-about list is in full sentences.
+
+Case studies: a "This kind of work" block links each story to its audience
+page and to How I work, and the closing heading is "If you'd rather just
+talk." The van-share story keeps its December 16 Result text.
+
+Styles: one block added to assets/site.css, just above the homepage intro
+styles (the menu button, the two-card grid and the links inside the cards).
+It sits there because the intro build tool rewrites everything after that
+point. No animation file changed.
+Analytics: door_open now fires on the four audience links in the home page
+cards, with the link's address as door. Sitemap lastmod bumped for every
+page, since the menu changed on all of them.
+
+Changed: every HTML page, /assets/site.css, /assets/site.js, /sitemap.xml,
+/README.md.
 
 ## December 16, 2026 revision (5)
 

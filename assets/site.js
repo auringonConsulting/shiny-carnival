@@ -111,6 +111,9 @@ clearTimeout(t);t=setTimeout(function(){toast.classList.remove('show');},2200);
 document.querySelectorAll('a[href*="calendar.app.google"]').forEach(function(a){
 a.addEventListener('click',function(){track('book_call_click');});
 });
+document.querySelectorAll('a.path-exit').forEach(function(a){
+a.addEventListener('click',function(){track('door_open',{door:a.getAttribute('href')});});
+});
 })();
 
 // Subscribe confirmation: Formspree redirects back with ?subscribed=1
