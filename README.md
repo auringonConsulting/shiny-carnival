@@ -113,13 +113,15 @@ they record what the page said at the time. Changed: /about/index.html,
 
 Home, sentence under the headline (December 19, 2026). Now reads "Auringon
 is the consulting practice of Jonathan Internicola. I build the team, the
-process, and the systems you're missing, then leave them running without
-me." The home page's description, og:description, twitter:description and
+process, and the systems you're missing, then make sure they run after I
+leave." The home page's description, og:description, twitter:description and
 the practice entry in its structured data carried an older wording of the
 same sentence; they now use the new one, followed by the unchanged "For
 government agencies, consulting firms, startups, and nonprofits." No change
 to hero.js, and the hero text sits in the same place at every width
-checked. Changed: /index.html.
+checked. (A longer ending, "make sure they keep running after I leave",
+added a line on 360px phones and ran the text into the audience links, so
+the shorter one is used.) Changed: /index.html.
 
 Home: the three audience cards and "Three ways to work with me" are replaced
 by "What I do", a three-paragraph definition and two cards. The government
