@@ -17,6 +17,7 @@ Built July 16, 2026 from the single-file index.html. Same design, same copy
     /work/shipping-a-new-service-line/         Bandwagon case study
     /work/growing-an-account-from-the-inside/  Ad Hoc case study
     /assets/site.css, /assets/site.js          Shared styles and behavior
+    /assets/call-wash.js                       The small watercolor wash behind "Book a call" in the menu
     /404.html, /robots.txt, /sitemap.xml, /.nojekyll
 
 ## Deploying to GitHub Pages
@@ -54,7 +55,47 @@ One definition and two kinds of work. The site now says what I do once, on
 the home page, and routes each visitor from there: government programs (for
 agencies and the consulting firms that work for them) and startups and
 nonprofits. The menu's "Engagements" is "How I work" (same address,
-/engagements/), and every page has a "Book a call" button in the menu.
+/engagements/), and every page has "Book a call" in the menu, set in the
+headline serif on a small watercolor wash (see "Book a call wash" below).
+"Home" is no longer a menu item, since the logo already links to the home
+page. The menu is How I work, Work, About, Book a call.
+
+Book a call wash (December 19, 2026). The menu's "Book a call" sits on a
+small watercolor wash in the intro paint's terracotta, brown and sand with a
+sun-colored wash in the middle. assets/call-wash.js paints it on a canvas
+behind the words; the styles are the "Book a call" block in assets/site.css,
+above the intro block. It replaces the outlined pill and the orange
+hand-drawn button, whose styles are gone. hero.js and paint.js are untouched.
+How it behaves:
+  - It paints a full picture about once every 0.8 seconds and blends from one
+    to the next in between, so the edges wander without the cost of painting
+    every frame. Nothing pulses; the edge moves about a pixel a second.
+  - It runs only while the link is on screen and the tab is visible. On a
+    phone nothing is built until the menu is opened.
+  - In the phone menu every word starts on the same left edge, 20px in from
+    the logo's edge, so the paint has room and sits clear of the screen edge.
+  - Reduced motion gets one still picture.
+  - First page of a visit: it soaks in over 1.7 seconds (pale wet edge first,
+    pigment after, the darker rim last). On the home page it waits for the
+    intro to finish. Later pages in the same visit: a short fade.
+  - Pointer or keyboard focus: the sun wash warms and the paint spreads a
+    little. Keyboard focus also shows a 2px ink outline.
+  - Before the sun wash goes down it lifts the darker pigment from under it,
+    so the words keep at least 4.5:1 against the paint (measured under the
+    letters over two minutes: 5.4:1 at rest, 4.6:1 on hover).
+  - The link has a fixed width, so the other menu words do not move when the
+    serif font loads. The canvas never reaches past the edge of the screen.
+  - The link itself is unchanged (same calendar address, new tab), so
+    site.js still counts it as book_call_click.
+Settings are named at the top of call-wash.js (WASHES, FLOW, SURGE, MOTTLE,
+LIFT, SOAK, HOVER, WARM, STEP, FPS). Not tested in Safari or on a real phone.
+Changed: every page with the menu (one script tag), /assets/site.css,
+/assets/call-wash.js (new), /README.md.
+
+404 menu (December 19, 2026). The 404 page's menu had only "About" and
+"Book a call". It now has the same four items as every other page (How I
+work, Work, About, Book a call), with none marked as the current page.
+Nothing else on the page changed. Changed: /404.html.
 
 Home: the three audience cards and "Three ways to work with me" are replaced
 by "What I do", a three-paragraph definition and two cards. The government
@@ -69,7 +110,11 @@ descriptions.
 How I work (/engagements/): a rewritten opening with two jump links, a new
 "How I work on government programs" section (#programs) with four steps and
 four new drawings (Discovery, Operating model, Vendor oversight, Launch
-readiness), and Read, Build, Turn retitled "How I work with startups and
+readiness). All four move on hover the way Read, Build, Turn do: the dashes
+of the outline in Discovery travel round it, the top stone lifts and sets
+down in Operating model and Vendor oversight, and the three stones in Launch
+readiness step in turn. Still for visitors who ask for reduced motion.
+Read, Build, Turn are retitled "How I work with startups and
 nonprofits". Each government step says what it produces, and the four end
 with the accessible rides story. Under Build, the story link is now the
 support story. Anchors #shapes, #read, #build and #turn are kept. Each half
